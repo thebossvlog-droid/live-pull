@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Live Tonight — Cougars vs Gooners | Cougar Crusade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfaf2; --surface:#ffffff; --surface2:#f7efdb;
+  --ink:#000000; --muted:#1a1a1a; --line:#e3d5ae;
+  --gold:#a87c0a; --gold-bright:#e9b949; --gold-deep:#7a5a06;
+  --dark:#14100a; --dark2:#221b0e;
+  --goon:#8c1d18; --goon-bg:#fbe9e7;
+  --win:#a87c0a; --bad:#b3261e;
+  --radius:14px; --shadow:0 10px 30px rgba(28,22,8,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:21px;line-height:1.6;font-weight:700;overflow-x:hidden;overscroll-behavior:none}
+button,a.btn{min-height:48px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Manrope",system-ui,sans-serif;line-height:1.12;margin:0;font-weight:900}
+h2{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:900;margin-bottom:.4em}
+h3{font-size:1.3rem;font-weight:900}
+p{margin:0 0 1em;font-weight:500}
+li{font-weight:500}
+.muted{color:var(--muted)}
+section{padding:52px 0 8px}
+.kicker{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;color:#000000;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:1.05rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-gold{background:var(--gold-bright);color:#000000}
+.btn-gold:hover{background:#f2cd6b}
+.btn-dark{background:var(--dark);color:#f6efdc}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--gold)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);margin-top:18px}
+.card.gold-border{border:2px solid var(--gold)}
+.hero{background:#ffffff;border-bottom:6px solid #000000;padding:34px 0 30px}
+.hero h1{font-size:clamp(2.6rem,8vw,3.8rem);font-weight:900;color:#000000;max-width:16em}
+.hero .lede{font-size:clamp(1.25rem,2.8vw,1.45rem);max-width:38em;color:#000000;font-weight:700;margin-top:16px}
+.status{background:var(--dark);color:#f6efdc;border-radius:var(--radius);padding:22px 24px;margin-top:22px;box-shadow:var(--shadow)}
+.status .live-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#8c1d18;margin-right:8px;vertical-align:middle}
+.status p{color:#e8dfc6;margin-bottom:0}
+.status strong{color:#ffffff}
+.stats{display:grid;gap:14px;margin-top:18px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat .n{font-family:"Manrope",system-ui,sans-serif;font-size:1.7rem;font-weight:900;color:#000000}
+.stat .l{font-weight:700;font-size:.92rem;color:var(--muted)}
+.night-list{margin:14px 0 0;padding-left:22px}
+.night-list li{margin-bottom:8px}
+.cougar-grid{display:grid;gap:16px;margin-top:18px}
+@media(min-width:640px){.cougar-grid{grid-template-columns:1fr 1fr}}
+.cougar-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.cougar-card.first{border:2px solid var(--gold)}
+.cougar-card .mono{width:56px;height:56px;border-radius:50%;background:var(--gold-bright);color:#000000;font-weight:900;font-size:1.6rem;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.cougar-card .rank{font-weight:800;color:#000000;margin-bottom:2px}
+.cougar-card h3{margin-bottom:2px}
+.cougar-card .handle{font-weight:800;color:#000000}
+.note{font-size:1rem;color:var(--muted)}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.steps .num{width:44px;height:44px;border-radius:50%;background:var(--gold-bright);color:#000000;font-weight:900;font-size:1.3rem;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.steps h3{margin-bottom:4px}
+.steps p{margin-bottom:0}
+.choice{text-align:left;background:#fdfaf2;color:#000000;border:3px solid transparent;border-radius:14px;padding:16px 18px;font-family:inherit;font-size:1.05rem;font-weight:700;line-height:1.45;cursor:pointer;width:100%;margin-top:10px}
+.choice:hover{border-color:var(--gold-bright)}
+.choice.picked-best{border-color:#a87c0a;background:#fdf3d7}
+.choice.picked-bad{border-color:#b3261e;background:#fbe9e7}
+.choice:disabled{cursor:default;opacity:.75}
+.feedback{margin-top:14px;font-weight:700}
+.feedback .verdict{font-size:1.3rem;font-weight:900;margin-bottom:4px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);margin-top:18px}
+.qcard .asker{font-weight:800;color:#000000}
+.link-grid{display:grid;gap:12px;margin-top:18px}
+@media(min-width:640px){.link-grid{grid-template-columns:1fr 1fr}}
+.link-grid a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--surface);border:2px solid var(--gold);border-radius:14px;padding:16px 20px;color:#000000;text-decoration:none;font-weight:800;box-shadow:var(--shadow)}
+.link-grid a span{font-weight:600;font-size:.95rem;color:var(--muted)}
+.link-grid a:hover{background:#fdf3d7}
+footer{padding:40px 0 60px;text-align:center}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Cougar Crusade &middot; Jacob Bos &mdash; Bossvloggerson</p>
+    <h1>Live Tonight</h1>
+    <p class="lede"><strong>I&rsquo;m not live right now &mdash; but last night was big, and tonight we go again.</strong> This page pulls in what happened in the live, as it happens. Last night&rsquo;s biggest Cougars, last night&rsquo;s new questions, and how we fight tonight.</p>
+    <div class="status">
+      <p><span class="live-dot"></span><strong>Live right now: OFFLINE.</strong> Both rooms are dark &mdash; @bossvloggerson and @bossvlogger. Jacob goes live most nights. Check back tonight.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://www.tiktok.com/@bossvlogger/live" target="_blank" rel="noopener">Watch Live on @bossvlogger</a>
+      <a class="btn btn-dark" href="https://www.tiktok.com/@bossvloggerson/live" target="_blank" rel="noopener">Watch Live on @bossvloggerson</a>
+    </div>
+    <p class="note" style="margin-top:16px;margin-bottom:0">If the main room is dark, Jacob is live on @bossvloggerson &mdash; the big room. If that room is dark, check the backup room, @bossvlogger.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- 1. LAST NIGHT -->
+<section id="lastnight">
+  <p class="kicker">Last Night &mdash; After the Show</p>
+  <h2>Last night, the Cougars showed up.</h2>
+  <p class="muted">December 11, 2026 &mdash; the evening show. Home on @bossvloggerson &mdash; two hours and forty-two minutes, from 9:36 in the evening to 12:19 after midnight. Jessica Hays walked in glowing, became Jacob&rsquo;s sniper, and took the crown &mdash; and when she told the room the likes were slowing down, the room believed her, because this room always tells the truth out loud.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">2h 42m</div><div class="l">Live, one show</div></div>
+    <div class="stat"><div class="n">60</div><div class="l">Peak viewers in the room</div></div>
+    <div class="stat"><div class="n">62,466</div><div class="l">Likes</div></div>
+    <div class="stat"><div class="n">871</div><div class="l">Chat messages</div></div>
+    <div class="stat"><div class="n">229</div><div class="l">Gifts</div></div>
+    <div class="stat"><div class="n">60</div><div class="l">Shares</div></div>
+  </div>
+  <div class="card gold-border">
+    <h3>Our biggest and our best</h3>
+    <ul class="night-list">
+      <li><strong>Our #1 Queen, the biggest of the night:</strong> <a href="https://www.tiktok.com/@jessicahays682" target="_blank" rel="noopener">@jessicahays682</a> &mdash; biggest of the night, the room&rsquo;s sniper, coordinating gloves in the chat and showing off her house hippo.</li>
+      <li><strong>Ran the room:</strong> <a href="https://www.tiktok.com/@totalmess7" target="_blank" rel="noopener">@totalmess7</a> &mdash; 343 comments, welcomes, Heart Me and team joins, signup and junk-folder help, snipe and glove calls.</li>
+      <li><strong>The defender:</strong> <a href="https://www.tiktok.com/@amygram111" target="_blank" rel="noopener">@amygram111</a> &mdash; second-biggest of the night, singing along with Total Mess, and the Queen who told a visitor who would not play to please go now.</li>
+      <li><strong>The one learning out loud:</strong> <a href="https://www.tiktok.com/@introspection.art" target="_blank" rel="noopener">@introspection.art</a> &mdash; Rebecca, back after her phone screen died, saying plain she does not know how battles work yet &mdash; and the room teaching her, gladly.</li>
+      <li><strong>The truth, said plain:</strong> <a href="https://www.tiktok.com/@jessicahays682" target="_blank" rel="noopener">@jessicahays682</a> told the room Jacob&rsquo;s likes were seriously slowed down and her taps were not registering at the same pace. This room names it, together.</li>
+    </ul>
+    <p class="note" style="margin-bottom:0">We do not share how much anyone gave. We say who is the biggest, and who is the best &mdash; and we say thank you, properly, by name.</p>
+  </div>
+</section>
+
+<!-- 2. BIGGEST COUGARS LAST NIGHT -->
+<section id="cougars">
+  <p class="kicker">Biggest Cougars Last Night</p>
+  <h2>The biggest and the best. By name.</h2>
+  <p class="muted">These are the women who showed up biggest on December 11, home on @bossvloggerson. We do not share how much anyone gave &mdash; we say who is the biggest, and who is the best, in the language mature women enjoy: queens, leaders, women who look after each other.</p>
+    <div class="cougar-grid">
+    <article class="cougar-card first"><div class="mono">J</div><p class="rank">Our #1 Queen &mdash; Biggest of the night</p><h3>@jessicahays682</h3><a class="handle" href="https://www.tiktok.com/@jessicahays682" target="_blank" rel="noopener">@jessicahays682</a><p>Biggest of the night — Jessica, Queen of the evening, the room's sniper, biggest start to finish and coordinating the gloves out loud.</p></article>
+    <article class="cougar-card"><div class="mono">A</div><p class="rank">Biggest &mdash; Second of the night</p><h3>@amygram111</h3><a class="handle" href="https://www.tiktok.com/@amygram111" target="_blank" rel="noopener">@amygram111</a><p>Second biggest of the night — Amy, singing with Total Mess and defending the room the moment a visitor would not play.</p></article>
+    <article class="cougar-card"><div class="mono">D</div><p class="rank">Biggest &mdash; Third of the night</p><h3>@daynalou90</h3><a class="handle" href="https://www.tiktok.com/@daynalou90" target="_blank" rel="noopener">@daynalou90</a><p>Third biggest of the night — Dayna, in from the small hours on her side of the world, sniping a win early and loving the room back.</p></article>
+    <article class="cougar-card"><div class="mono">T</div><p class="rank">Biggest &mdash; Fourth of the night</p><h3>@totalmess7</h3><a class="handle" href="https://www.tiktok.com/@totalmess7" target="_blank" rel="noopener">@totalmess7</a><p>Fourth biggest of the night — Total Mess, who also ran the whole room: 343 comments of welcomes, signups and battle calls.</p></article>
+    <article class="cougar-card"><div class="mono">R</div><p class="rank">Biggest &mdash; Fifth of the night</p><h3>@introspection.art</h3><a class="handle" href="https://www.tiktok.com/@introspection.art" target="_blank" rel="noopener">@introspection.art</a><p>Fifth biggest of the night — Rebecca, learning the battles out loud and loved by the room while she learns.</p></article>
+    <article class="cougar-card"><div class="mono">B</div><p class="rank">Biggest &mdash; Sixth of the night</p><h3>@beautifulthingsin</h3><a class="handle" href="https://www.tiktok.com/@beautifulthingsin" target="_blank" rel="noopener">@beautifulthingsin</a><p>Sixth biggest of the night — Beautiful, playing from work and on her breaks, right there for the big moments.</p></article>
+    <article class="cougar-card"><div class="mono">M</div><p class="rank">Biggest &mdash; Seventh of the night</p><h3>@ohhmichaela</h3><a class="handle" href="https://www.tiktok.com/@ohhmichaela" target="_blank" rel="noopener">@ohhmichaela</a><p>Seventh biggest of the night — Michaela, messy and honest and funny, telling the room to do you, babe, and meaning it kindly.</p></article>
+    <article class="cougar-card"><div class="mono">S</div><p class="rank">Biggest &mdash; Eighth of the night</p><h3>@squishty</h3><a class="handle" href="https://www.tiktok.com/@squishty" target="_blank" rel="noopener">@squishty</a><p>Eighth biggest of the night — Squishty, quick with a laugh and right in the middle of the battle talk.</p></article>
+    <article class="cougar-card"><div class="mono">J</div><p class="rank">Biggest &mdash; Ninth of the night</p><h3>@justmejulesxo</h3><a class="handle" href="https://www.tiktok.com/@justmejulesxo" target="_blank" rel="noopener">@justmejulesxo</a><p>Ninth biggest of the night — Jules, tapping from work all night, checking in on Jessica and Rebecca like family.</p></article>
+    <article class="cougar-card"><div class="mono">A</div><p class="rank">Biggest &mdash; Tenth of the night</p><h3>@autumnrjordan</h3><a class="handle" href="https://www.tiktok.com/@autumnrjordan" target="_blank" rel="noopener">@autumnrjordan</a><p>Tenth biggest of the night — Autumn, quiet love and hearts, right there when the room needed her.</p></article>
+  </div>
+</section>
+
+<!-- 3. NEW QUESTIONS FROM LAST NIGHT -->
+<section id="questions">
+  <p class="kicker">New Questions From Last Night</p>
+  <h2>Fourteen new questions. Asked by the Cougars themselves.</h2>
+  <p>@totalmess7, @jessicahays682, @pattyfindlay1, @lacy_in_louisiana and @introspection.art were in the room last night, and they asked what the room was really asking &mdash; plus six true-or-false questions about that very show. Answer them, like you mean it.</p>
+  <p style="font-weight:800" id="liveCount">You have answered 0 of 14 questions.</p>
+  <div id="liveList"></div>
+</section>
+
+<!-- 4. HOW WE FIGHT TONIGHT -->
+<section id="fight">
+  <p class="kicker">How We Fight Tonight</p>
+  <h2>How we fought last night &mdash; in the evening room Jessica took over.</h2>
+  <p class="muted">Home on @bossvloggerson &mdash; two hours and forty-two minutes, and the room ran like a team: one woman sniping, one woman running the room, and every door watched. This is how the room ran, and how we fight tonight.</p>
+    <ol class="steps">
+    <li><span class="num">1</span><div><h3>Plan the battle out loud, like Jessica</h3><p>How many battles do you want to do? Glove or no glove? Jessica asked before the battle, not during the panic — and Total Mess answered: no glove, save it. Snipers are made by planning together.</p></div></li>
+    <li><span class="num">2</span><div><h3>Run the room like Total Mess</h3><p>Three hundred and forty-three comments: welcomes by name, Heart Me asks, team joins, signup help and junk-folder rescues, snipe calls and MVP announcements. The room does not run itself. She runs it.</p></div></li>
+    <li><span class="num">3</span><div><h3>Answer trouble fast, like Amy</h3><p>A visitor refused every welcome and called the room dystopian. Amy told her plain: then leave, please go now, you are not even playing. No long fight. The door, shown kindly and firmly.</p></div></li>
+    <li><span class="num">4</span><div><h3>Keep the door, like Total Mess</h3><p>A stranger came looking to find someone in the room. One line from Total Mess: not a dating show, keep scrolling. This room is for the Queens — protect what it is.</p></div></li>
+    <li><span class="num">5</span><div><h3>Say the truth out loud, like Jessica</h3><p>Jessica told the room the likes were seriously slowed down and her taps were not registering at the same pace. Name what you see, in the chat, together — that is how this room gets heard.</p></div></li>
+  </ol>
+<p class="note" style="margin-top:18px">From last night on <a href="https://www.tiktok.com/@bossvloggerson/live" target="_blank" rel="noopener">@bossvloggerson</a> &mdash; the big room, home again.</p>
+</section>
+
+<!-- 5. FIND ME EVERYWHERE -->
+<section id="links">
+  <p class="kicker">Find Me Everywhere</p>
+  <h2>Everywhere I am. Come find me.</h2>
+  <p class="muted">TikTok, Facebook, Discord, the podcast &mdash; it is all here. Follow, join, listen, play.</p>
+  <div class="link-grid">
+    <a href="https://www.tiktok.com/@bossvlogger/live" target="_blank" rel="noopener">Watch Live &mdash; @bossvlogger <span>The backup room, live now while the main room is dark</span></a>
+    <a href="https://www.tiktok.com/@bossvloggerson/live" target="_blank" rel="noopener">Watch Live &mdash; @bossvloggerson <span>The main room, most nights</span></a>
+    <a href="https://www.facebook.com/profile.php?id=61575210544606" target="_blank" rel="noopener">Facebook &mdash; Bossvloggerson <span>The verified page</span></a>
+    <a href="https://www.facebook.com/groups/2184005375247404/" target="_blank" rel="noopener">CougarClub <span>The private Facebook group</span></a>
+    <a href="https://discord.gg/TWBqBH4nZ" target="_blank" rel="noopener">Discord &mdash; Cougar Crusade <span>LIVE alerts, three times a day</span></a>
+    <a href="https://podcasters.spotify.com/pod/show/cougarconfessions" target="_blank" rel="noopener">Spotify &mdash; Cougar Confessions <span>149 episodes</span></a>
+    <a href="https://podcasts.apple.com/us/podcast/cougarconfessions/id1471424149" target="_blank" rel="noopener">Apple Podcasts &mdash; Cougar Confessions <span>Listen on Apple</span></a>
+    <a href="https://pca.st/40zlzrl1" target="_blank" rel="noopener">Pocket Casts &mdash; Cougar Confessions <span>Listen on Pocket Casts</span></a>
+    <a href="https://www.cougarcrusade.com/all-episodes" target="_blank" rel="noopener">All Episodes <span>Every Cougar Confessions episode, newest first</span></a>
+    <a href="https://www.cougarcrusade.com/join-cougar-crusade" target="_blank" rel="noopener">Join Free &mdash; Cougar Crusade <span>LIVE alerts and the Last Night summary</span></a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSesvO63fujxMxLRn8CLE3gmRzkCL42ip7K8KyMF3b_UyB9BqA/viewform" target="_blank" rel="noopener">Tell Me About You <span>So Jacob gets to know you</span></a>
+    <a href="https://thebossvlog-droid.github.io/cougars-vs-gooners/" target="_blank" rel="noopener">Play Cougars vs Gooners <span>The full game</span></a>
+    <a href="https://thebossvlog-droid.github.io/warriors/" target="_blank" rel="noopener">Warriors Training <span>Learn to protect the Crusade</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>Play with me. Win with me. &mdash; Jacob</strong></p>
+  <p class="muted"><a href="https://www.cougarcrusade.com/" style="color:#000000">Cougar Crusade</a> &middot; <a href="https://www.cougarcrusade.com/all-episodes" style="color:#000000">Cougar Confessions &mdash; 149 episodes</a></p>
+</footer>
+
+<script>
+var LIVE_Q=[{"a": "Total Mess", "h": "@totalmess7", "q": "Total Mess asks a sister in the chat: did you sign up? I got mine. What is she talking about?", "c": ["The website signup — she got hers, and she wants every Queen in the room signed up too.", "A raffle ticket she bought at the store.", "A new phone plan."], "b": 0, "f": "That is Total Mess. She checks on the signups like she checks on her own family."}, {"a": "Total Mess", "h": "@totalmess7", "q": "Your go-live email landed in your junk folder. Total Mess asks: did it go to junk? What do you do next?", "c": ["Find it, move it to your inbox, and add Jacob to your address book so the next one lands right.", "Delete it — junk is junk.", "Give up on the emails forever."], "b": 0, "f": "Yes. Junk folder rescue is a Queen move — Total Mess walked the room through it tonight."}, {"a": "Jessica Hays", "h": "@jessicahays682", "q": "It is battle time and Jessica asks the room: should I use a glove or no? What does a Queen do?", "c": ["Listen for the call — gloves are team weapons, dropped on the plan, not on a whim.", "Throw every glove at once, right away.", "Never use a glove, ever."], "b": 0, "f": "Jessica asked it out loud tonight, and Total Mess answered: no glove, save it. That is how snipers learn."}, {"a": "Jessica Hays", "h": "@jessicahays682", "q": "Jessica asks Jacob: how many battles do you want to do? Why does she ask before the battle starts?", "c": ["So the room can plan together — snipes, gloves and hearts, all timed as one team.", "So she can leave early.", "So she can play against Jacob instead."], "b": 0, "f": "That is a Queen who plays for the team. Jessica planned the night with Jacob, out loud, in the chat."}, {"a": "Patty Findlay", "h": "@pattyfindlay1", "q": "Patty is putting up her tree, watching the show, and asks: how do I do that to join? What do you tell her?", "c": ["Welcome her, and walk her through it step by step — nobody joins this team alone.", "Tell her it is too complicated to explain.", "Tell her the team is full."], "b": 0, "f": "Patty asked tonight, mid-show, tree half up. This room always makes space and explains it with love."}, {"a": "Lacy", "h": "@lacy_in_louisiana", "q": "Lacy asks Jacob: can I see the bench? What is she asking for?", "c": ["A look at the famous bench — she wants to be shown around Jacob's room like a guest who belongs.", "A seat on a sports team she has never met.", "Permission to leave the show."], "b": 0, "f": "Lacy asked with her whole heart tonight, and Jacob showed her. Guests who belong get the tour."}, {"a": "Total Mess", "h": "@totalmess7", "q": "Total Mess spots a new face and asks: are you able to follow and join the team? What happens next in this room?", "c": ["The room welcomes them by name and helps them join — that is the first move, every time.", "The room ignores new faces.", "The room tests them with riddles."], "b": 0, "f": "Total Mess asked it tonight and meant it. New faces are future Queens here."}, {"a": "Rebecca", "h": "@introspection.art", "q": "Rebecca says it plain: I don't know how battles work. What does this room do with a Queen who wants to learn?", "c": ["Teaches her, gladly — Jessica and Total Mess walked her through it tonight, step by step.", "Tells her battles are not for beginners.", "Leaves her to figure it out alone."], "b": 0, "f": "Rebecca asked, and the room taught. That is the whole Crusade in one moment."}, {"a": "Bossvloggerson", "h": "@bossvloggerson", "q": "True or False: Jessica Hays was the #1 Queen of the December 11 evening show.", "c": ["True — biggest of the night, and the room's sniper, coordinating gloves in the chat.", "False — Jessica was not in the room that night.", "False — the show had no Queen."], "b": 0, "f": "True. Jessica wore that crown start to finish."}, {"a": "Bossvloggerson", "h": "@bossvloggerson", "q": "True or False: Total Mess ran the room on the December 11 evening show.", "c": ["True — 343 comments of welcomes, signups, snipe calls and glove calls.", "False — nobody ran the room.", "False — Total Mess never showed up."], "b": 0, "f": "True. The room does not run itself. She runs it."}, {"a": "Bossvloggerson", "h": "@bossvloggerson", "q": "True or False: Jessica's house hippo is her bulldog, who sat on her lap during the show.", "c": ["True — she asked for five more seconds to show off her house hippo, then told us exactly who she is.", "False — the house hippo is a statue.", "False — Jessica has no pets."], "b": 0, "f": "True. The house hippo is family now."}, {"a": "Bossvloggerson", "h": "@bossvloggerson", "q": "True or False: Amy told a visitor who would not play to please go now.", "c": ["True — the visitor refused every welcome, and Amy answered for the room.", "False — Amy said nothing all night.", "False — the room begged the visitor to stay and argue."], "b": 0, "f": "True. Amy guards this room like a Queen."}, {"a": "Bossvloggerson", "h": "@bossvloggerson", "q": "True or False: This room is a dating show, and Total Mess told a stranger to find someone here.", "c": ["False — Total Mess said it in one line: not a dating show, keep scrolling.", "True — that is exactly what she said.", "True — the room is built for matchmaking."], "b": 0, "f": "False. This room is for the Queens, and Total Mess keeps the door."}, {"a": "Bossvloggerson", "h": "@bossvloggerson", "q": "True or False: Jessica said Jacob's likes were registering faster than on other lives.", "c": ["False — she said the likes were seriously slowed down, and her taps were not registering at the same pace.", "True — the likes were faster than ever.", "True — Jessica never mentioned the likes."], "b": 0, "f": "False. Jessica named it out loud, and the room heard her."}];
+var liveAnswered=0;
+var liveList=document.getElementById("liveList");
+LIVE_Q.forEach(function(item, idx){
+  var card=document.createElement("div");
+  card.className="qcard";
+  var who=document.createElement("p");
+  who.className="asker";
+  who.innerHTML='<a href="https://www.tiktok.com/'+item.h+'" target="_blank" rel="noopener" style="font-weight:800;color:#000000">'+item.h+'</a> asks:';
+  card.appendChild(who);
+  var q=document.createElement("h3");
+  q.textContent="Question "+(idx+1)+" of 14: "+item.q;
+  card.appendChild(q);
+  var box=document.createElement("div");
+  var fb=document.createElement("div");
+  fb.className="feedback";
+  fb.style.display="none";
+  var verdict=document.createElement("div");
+  verdict.className="verdict";
+  var note=document.createElement("p");
+  fb.appendChild(verdict);
+  fb.appendChild(note);
+  var shuffled=item.c.map(function(choice, ci){ return {t:choice, best:(ci===item.b)}; });
+  shuffled.sort(function(){ return Math.random()-0.5; });
+  shuffled.forEach(function(choice){
+    var btn=document.createElement("button");
+    btn.className="choice";
+    btn.type="button";
+    btn.textContent=choice.t;
+    btn.onclick=function(){
+      var all=box.children;
+      for(var j=0;j<all.length;j++){ all[j].disabled=true; }
+      if(choice.best){ btn.classList.add("picked-best"); verdict.textContent=item.a+" loved that answer."; }
+      else { btn.classList.add("picked-bad"); verdict.textContent="Not quite \u2014 "+item.a+" would say it differently."; }
+      note.textContent=item.f;
+      fb.style.display="block";
+      liveAnswered++;
+      document.getElementById("liveCount").textContent="You have answered "+liveAnswered+" of 14 questions.";
+    };
+    box.appendChild(btn);
+  });
+  card.appendChild(box);
+  card.appendChild(fb);
+  liveList.appendChild(card);
+});
+</script>
+</body>
+</html>
